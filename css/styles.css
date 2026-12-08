@@ -206,6 +206,54 @@ footer {
   color: var(--muted);
 }
 
+/* The two endpaper plates leave open sky behind the catalog type. */
+.archive-catalog {
+  --endpaper: url("../assets/endpaper-garden.webp");
+  --endpaper-position: center 58%;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+  background: #101c17;
+}
+
+.archive-catalog::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: #101c17;
+  background-image:
+    linear-gradient(180deg, rgba(6, 16, 13, .12), transparent 58%, rgba(6, 16, 13, .5)),
+    radial-gradient(ellipse at 50% 32%, rgba(6, 16, 13, .46), transparent 70%),
+    var(--endpaper);
+  background-size: cover;
+  background-position: var(--endpaper-position);
+  background-repeat: no-repeat;
+}
+
+.archive-catalog main { width: 100%; }
+.archive-catalog .work { background-color: rgba(10, 24, 20, .91); }
+.archive-catalog .work:is(:hover, :focus-visible) { background-color: #192e26; }
+.archive-catalog footer {
+  margin-top: auto;
+  color: #e0d4b9;
+  text-shadow: 0 1px 4px #08110f;
+}
+
+@media (orientation: portrait) {
+  .archive-catalog {
+    --endpaper: url("../assets/endpaper-garden-portrait.webp");
+    --endpaper-position: 75% center;
+  }
+}
+
+@media print, (forced-colors: active) {
+  .archive-catalog::before { display: none; }
+}
+
 /* Reader */
 .reader-chrome {
   position: fixed;
