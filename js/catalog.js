@@ -1,9 +1,11 @@
 (() => {
   const list = document.getElementById('catalog');
 
+  const catalogVersion = new URL(document.currentScript.src).search;
+
   async function load() {
     try {
-      const res = await fetch('works.json');
+      const res = await fetch('works.json' + catalogVersion);
       if (!res.ok) throw new Error('Failed to load works');
       const works = await res.json();
 
