@@ -11,7 +11,10 @@
       "alt": "Vellocraeth and Nythschae beneath an eclipse. A Giant rises from a chair above their shell observatory. Below, a lone Quen measures a human fingernail with brass calipers.",
       "byline": "H. P. Vellocraeth and Fridrikh Nythschae",
       "description": "A human stands up. From a safe distance, the Quen reconsider what it means to measure a Giant."
-    }
+    },
+    "description": "A human stands up. From a safe distance, the Quen reconsider what it means to measure a Giant.",
+    "shelf": "looking",
+    "edition": "Aged ivory illustrated edition"
   },
   {
     "id": "crescent-guillotine",
@@ -19,7 +22,13 @@
     "subtitle": "PRUDENCE · Illustrated Reader",
     "folio": "folios/the-crescent-guillotine.html?v=0349e2f2",
     "year": "2026",
-    "thumbnail": "assets/crescent-guillotine-mirr.jpg"
+    "thumbnail": "assets/crescent-guillotine-mirr.jpg",
+    "description": "A human clips a fingernail over the basin. Senior Preceptor Mirr considers the implications for the survival syllabus.",
+    "shelf": "companions",
+    "feature": {
+      "image": "assets/feature-crescent.webp",
+      "alt": "A human hand holds a nail clipper over the ornate basin."
+    }
   },
   {
     "id": "two-monuments",
@@ -27,7 +36,13 @@
     "subtitle": "PRUDENCE · Illustrated Reader",
     "folio": "folios/two-monuments.html",
     "thumbnail": "assets/two-monuments.webp",
-    "year": "2026"
+    "year": "2026",
+    "description": "A clerk writes a condolence card too well to pass for human. After dark, a Quen observer watches a thumb climb a glowing screen.",
+    "shelf": "companions",
+    "feature": {
+      "image": "assets/feature-monuments.webp",
+      "alt": "Tiny Quen recorders watch Pelling’s bandaged finger through the levers of a typewriter."
+    }
   },
   {
     "id": "prudence-the-unmeasured",
@@ -35,7 +50,10 @@
     "subtitle": "A Reasonable Distance · Revised anthology edition",
     "folio": "folios/prudence-the-unmeasured.html",
     "thumbnail": "assets/prudence-portraits/prudence-the-unmeasured.webp",
-    "year": "2026"
+    "year": "2026",
+    "description": "The recorder counts eleven sounds as a Giant stands. The ledger has room for every one of them.",
+    "editionOf": "the-unmeasured",
+    "edition": "Revised anthology edition"
   },
   {
     "id": "prudence-the-doors-of-the-slit",
@@ -43,7 +61,9 @@
     "subtitle": "A Reasonable Distance · The Art of Looking",
     "folio": "folios/prudence-the-doors-of-the-slit.html",
     "thumbnail": "assets/prudence-portraits/prudence-the-doors-of-the-slit.webp",
-    "year": "2026"
+    "year": "2026",
+    "description": "A finger bends under the lens. At the Ninth Slit, Pell would like his turn at the eyepiece.",
+    "shelf": "looking"
   },
   {
     "id": "prudence-the-evening-rite",
@@ -51,7 +71,9 @@
     "subtitle": "A Reasonable Distance · The Art of Looking",
     "folio": "folios/prudence-the-evening-rite.html",
     "thumbnail": "assets/prudence-portraits/prudence-the-evening-rite.webp",
-    "year": "2026"
+    "year": "2026",
+    "description": "Two humans sit down to supper. By the time they touch, the recorder has already overruled his own instruments.",
+    "shelf": "looking"
   },
   {
     "id": "prudence-the-already-flat",
@@ -59,7 +81,9 @@
     "subtitle": "A Reasonable Distance · The Art of Looking",
     "folio": "folios/prudence-the-already-flat.html",
     "thumbnail": "assets/prudence-portraits/prudence-the-already-flat.webp",
-    "year": "2026"
+    "year": "2026",
+    "description": "A boot taps beside the umbrella stand. Beneath it, Perrin Slake forgives a cousin for denting his thimble.",
+    "shelf": "looking"
   },
   {
     "id": "prudence-manageable",
@@ -67,7 +91,9 @@
     "subtitle": "A Reasonable Distance · The Art of Looking",
     "folio": "folios/prudence-manageable.html",
     "thumbnail": "assets/prudence-portraits/prudence-manageable.webp",
-    "year": "2026"
+    "year": "2026",
+    "description": "A Giant waits, a child settles, a watch runs again. Six recorders try to fit what they saw into the space provided.",
+    "shelf": "looking"
   },
   {
     "id": "prudence-on-the-correct-filing-of-linear-posture",
@@ -75,7 +101,9 @@
     "subtitle": "Manageable · Field account 1",
     "folio": "folios/prudence-on-the-correct-filing-of-linear-posture.html",
     "thumbnail": "assets/prudence-portraits/prudence-on-the-correct-filing-of-linear-posture.webp",
-    "year": "2026"
+    "year": "2026",
+    "description": "A human stands in a queue. The recorder has time to consider whether waiting counts as an activity.",
+    "partOf": "prudence-manageable"
   },
   {
     "id": "prudence-display-of-height",
@@ -83,7 +111,9 @@
     "subtitle": "Manageable · Field account 2",
     "folio": "folios/prudence-display-of-height.html",
     "thumbnail": "assets/prudence-portraits/prudence-display-of-height.webp",
-    "year": "2026"
+    "year": "2026",
+    "description": "Seven hours into the observation, the Giant gets out of its chair. The deck crew feels the difference.",
+    "partOf": "prudence-manageable"
   },
   {
     "id": "prudence-low-noise-at-smaller-giant",
@@ -91,7 +121,9 @@
     "subtitle": "Manageable · Field account 3",
     "folio": "folios/prudence-low-noise-at-smaller-giant.html",
     "thumbnail": "assets/prudence-portraits/prudence-low-noise-at-smaller-giant.webp",
-    "year": "2026"
+    "year": "2026",
+    "description": "A Giant hums to a child. The child falls asleep. A little light stays on in the observer’s wrist.",
+    "partOf": "prudence-manageable"
   },
   {
     "id": "prudence-interval-log-subject-remains-dormant",
@@ -99,7 +131,9 @@
     "subtitle": "Manageable · Field account 4",
     "folio": "folios/prudence-interval-log-subject-remains-dormant.html",
     "thumbnail": "assets/prudence-portraits/prudence-interval-log-subject-remains-dormant.webp",
-    "year": "2026"
+    "year": "2026",
+    "description": "A human sleeps through eleven entries in the log. At the slit, the observer is still earning seniority.",
+    "partOf": "prudence-manageable"
   },
   {
     "id": "prudence-the-assembly-of-breath",
@@ -107,7 +141,9 @@
     "subtitle": "Manageable · Field account 5",
     "folio": "folios/prudence-the-assembly-of-breath.html",
     "thumbnail": "assets/prudence-portraits/prudence-the-assembly-of-breath.webp",
-    "year": "2026"
+    "year": "2026",
+    "description": "Six Giants laugh around a table. The recorder can still feel it in the bulkheads when the room goes quiet.",
+    "partOf": "prudence-manageable"
   },
   {
     "id": "prudence-one-worn-component",
@@ -115,7 +151,9 @@
     "subtitle": "Manageable · Field account 6",
     "folio": "folios/prudence-one-worn-component.html",
     "thumbnail": "assets/prudence-portraits/prudence-one-worn-component.webp",
-    "year": "2026"
+    "year": "2026",
+    "description": "A human repairs a watch. The Institute had already counted on the sale of a new one.",
+    "partOf": "prudence-manageable"
   },
   {
     "id": "prudence-the-red-spiral",
@@ -123,7 +161,9 @@
     "subtitle": "A Reasonable Distance · The Uses of Authority",
     "folio": "folios/prudence-the-red-spiral.html",
     "thumbnail": "assets/prudence-portraits/prudence-the-red-spiral.webp",
-    "year": "2026"
+    "year": "2026",
+    "description": "Yara makes the light that keeps the nobles asleep. Her son wants to know when it will be their turn.",
+    "shelf": "authority"
   },
   {
     "id": "prudence-the-morning-company",
@@ -131,7 +171,9 @@
     "subtitle": "A Reasonable Distance · The Uses of Authority",
     "folio": "folios/prudence-the-morning-company.html",
     "thumbnail": "assets/prudence-portraits/prudence-the-morning-company.webp",
-    "year": "2026"
+    "year": "2026",
+    "description": "A mirror grinder sells ten minutes of sunlight. Across the canal, a cook buys another ten.",
+    "shelf": "authority"
   },
   {
     "id": "prudence-clause-twenty-two",
@@ -139,7 +181,9 @@
     "subtitle": "A Reasonable Distance · The Uses of Authority",
     "folio": "folios/prudence-clause-twenty-two.html",
     "thumbnail": "assets/prudence-portraits/prudence-clause-twenty-two.webp",
-    "year": "2026"
+    "year": "2026",
+    "description": "The toaster has crumbs to spare. The quartermaster raises the crossing quota anyway.",
+    "shelf": "authority"
   },
   {
     "id": "prudence-one-glowed-over-the-composure-ward",
@@ -147,7 +191,9 @@
     "subtitle": "A Reasonable Distance · The Uses of Authority",
     "folio": "folios/prudence-one-glowed-over-the-composure-ward.html",
     "thumbnail": "assets/prudence-portraits/prudence-one-glowed-over-the-composure-ward.webp",
-    "year": "2026"
+    "year": "2026",
+    "description": "A patient keeps his own counsel. The ward is satisfied with his silence until somebody starts listening to the sweeper.",
+    "shelf": "authority"
   },
   {
     "id": "prudence-the-second-amen",
@@ -155,7 +201,9 @@
     "subtitle": "A Reasonable Distance · The Uses of Authority",
     "folio": "folios/prudence-the-second-amen.html",
     "thumbnail": "assets/prudence-portraits/prudence-the-second-amen.webp",
-    "year": "2026"
+    "year": "2026",
+    "description": "A king lays claim to the tidal parishes. At the service for the dead, a boy remembers what the choir left out.",
+    "shelf": "authority"
   },
   {
     "id": "prudence-the-puddle-and-the-stroke",
@@ -163,7 +211,9 @@
     "subtitle": "A Reasonable Distance · Crossings",
     "folio": "folios/prudence-the-puddle-and-the-stroke.html",
     "thumbnail": "assets/prudence-portraits/prudence-the-puddle-and-the-stroke.webp",
-    "year": "2026"
+    "year": "2026",
+    "description": "A Quen cutter goes out to hunt a swimmer. One sailor comes back to explain the order he gave.",
+    "shelf": "crossings"
   },
   {
     "id": "prudence-the-distance-that-closed",
@@ -171,7 +221,9 @@
     "subtitle": "A Reasonable Distance · Crossings",
     "folio": "folios/prudence-the-distance-that-closed.html",
     "thumbnail": "assets/prudence-portraits/prudence-the-distance-that-closed.webp",
-    "year": "2026"
+    "year": "2026",
+    "description": "A retrieval party finds its missing observer above a laundromat. He’ll hear them out, but first he needs milk.",
+    "shelf": "crossings"
   },
   {
     "id": "prudence-the-last-bus-to-little-rain",
@@ -179,6 +231,12 @@
     "subtitle": "A Reasonable Distance · Crossings",
     "folio": "folios/prudence-the-last-bus-to-little-rain.html",
     "thumbnail": "assets/prudence-portraits/prudence-the-last-bus-to-little-rain.webp",
-    "year": "2026"
+    "year": "2026",
+    "description": "Seven neighbours lash a bath to the roof of a bus. Somewhere across the salt, they’ll need a place to hang their cups.",
+    "shelf": "crossings",
+    "feature": {
+      "image": "assets/feature-little-rain.webp",
+      "alt": "Neighbours lash a bath to the roof of a red bus at the edge of the salt pan."
+    }
   }
 ]
