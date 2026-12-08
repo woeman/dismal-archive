@@ -12,7 +12,7 @@
 
   async function open() {
     try {
-      const res = await fetch('works.json?v=0349e2f2');
+      const res = await fetch('works.json?v=unmeasured-1');
       const works = await res.json();
       const work = works.find(w => w.id === id);
       if (!work) {

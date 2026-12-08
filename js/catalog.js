@@ -14,7 +14,7 @@
         return;
       }
 
-      list.innerHTML = works.map(w => `
+      list.innerHTML = works.map(w => w.feature ? featuredWork(w) : `
         <li>
           <a class="work${w.thumbnail ? ' has-thumbnail' : ''}" href="reader.html?id=${encodeURIComponent(w.id)}" role="listitem">
             ${w.thumbnail ? `<img class="work-thumbnail" src="${escapeHtml(w.thumbnail)}" width="64" height="76" alt="">` : ''}
@@ -30,6 +30,22 @@
       list.innerHTML = '<li style="text-align:center;color:#a89b82;padding:2rem;">Could not load catalog.</li>';
       console.error(e);
     }
+  }
+
+  function featuredWork(w) {
+    return `<li>
+      <a class="work featured-work" href="reader.html?id=${encodeURIComponent(w.id)}">
+        <img class="featured-portrait" src="${escapeHtml(w.feature.image)}" alt="${escapeHtml(w.feature.alt)}" width="1000" height="760">
+        <div class="featured-copy">
+          <div class="featured-label">Featured folio</div>
+          <h2>${escapeHtml(w.title)}</h2>
+          <div class="featured-authors">${escapeHtml(w.feature.byline)}</div>
+          <p>${escapeHtml(w.feature.description)}</p>
+          <span class="featured-edition">${escapeHtml(w.subtitle)}</span>
+          <span class="open">Read folio</span>
+        </div>
+      </a>
+    </li>`;
   }
 
   function escapeHtml(s) {

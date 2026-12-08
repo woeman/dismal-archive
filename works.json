@@ -1,11 +1,25 @@
 [
   {
+    "id": "the-unmeasured",
+    "title": "The Unmeasured",
+    "subtitle": "PRUDENCE · Aged ivory illustrated edition",
+    "folio": "folios/the-unmeasured.html",
+    "thumbnail": "assets/unmeasured-tab.webp",
+    "year": "2026",
+    "feature": {
+      "image": "assets/unmeasured-contributors.webp",
+      "alt": "Paired engravings of H. P. Vellocraeth in his observatory and Fridrikh Nythschae in the mountains.",
+      "byline": "H. P. Vellocraeth and Fridrikh Nythschae",
+      "description": "A human stands up. From a safe distance, the Quen reconsider what it means to measure a Giant."
+    }
+  },
+  {
     "id": "crescent-guillotine",
     "title": "The Crescent Guillotine of Basin Four",
     "subtitle": "PRUDENCE · Illustrated Reader",
     "folio": "folios/the-crescent-guillotine.html?v=0349e2f2",
-    "thumbnail": "assets/crescent-guillotine-mirr.jpg",
-    "year": "2026"
+    "year": "2026",
+    "thumbnail": "assets/crescent-guillotine-mirr.jpg"
   },
   {
     "id": "two-monuments",
