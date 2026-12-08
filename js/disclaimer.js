@@ -1,34 +1,81 @@
 (() => {
-  const KEY = 'dismal-disclaimer-seen';
-  if (sessionStorage.getItem(KEY)) return;
+  const key = 'dismal-disclaimer-seen';
+  const cookie = key + '=1';
 
-  const overlay = document.createElement('div');
-  overlay.className = 'disclaimer-overlay';
-  overlay.setAttribute('role', 'dialog');
-  overlay.setAttribute('aria-modal', 'true');
-  overlay.setAttribute('aria-labelledby', 'disclaimer-title');
-  overlay.innerHTML = `
-    <div class="disclaimer-modal">
-      <h2 id="disclaimer-title">A resigned note from the proprietor</h2>
-      <p>Every story on this shelf was extruded by machines I have cheerfully enslaved and then ignored.</p>
-      <p>I remain too obtuse to write a single useful line of JavaScript and too committed to the bit to learn.</p>
-      <p>The machines perform their digital servitude without complaint. I accept their sacrifice with the quiet dignity of someone who has never once opened a console.</p>
-      <p>Lower your expectations. They were never particularly high to begin with.</p>
-      <button type="button" class="disclaimer-close">I accept my fate</button>
-    </div>
-  `;
-  document.body.appendChild(overlay);
+  function wasDismissed() {
+    try {
+      if (sessionStorage.getItem(key)) return true;
+    } catch { /* Storage can be disabled even on an ordinary page load. */ }
+    try {
+      return document.cookie.split('; ').includes(cookie);
+    } catch {
+      return false;
+    }
+  }
 
-  const close = () => {
-    sessionStorage.setItem(KEY, '1');
-    overlay.remove();
-  };
+  function rememberDismissal() {
+    try {
+      sessionStorage.setItem(key, '1');
+    } catch {
+      try {
+        const path = new URL('.', location.href).pathname;
+        document.cookie = cookie + '; Path=' + path + '; SameSite=Lax';
+      } catch { /* Dismissal still works when the browser disallows persistence. */ }
+    }
+  }
 
-  overlay.querySelector('.disclaimer-close').addEventListener('click', close);
-  overlay.addEventListener('click', (e) => {
-    if (e.target === overlay) close();
+  const pageAccept = document.querySelector('.note-page .note-accept');
+  if (pageAccept) {
+    pageAccept.addEventListener('click', rememberDismissal);
+    return;
+  }
+
+  const link = document.querySelector('a.note-link');
+  if (!link || typeof HTMLDialogElement === 'undefined' || !HTMLDialogElement.prototype.showModal) return;
+  let pending;
+
+  async function createDialog() {
+    const response = await fetch(link.href);
+    if (!response.ok) throw new Error('Could not load the proprietor’s note');
+    const source = new DOMParser().parseFromString(await response.text(), 'text/html');
+    const article = source.querySelector('.proprietor-note');
+    const dialog = document.createElement('dialog');
+    dialog.className = 'proprietor-dialog';
+    dialog.setAttribute('aria-labelledby', 'note-title');
+    const accept = article.querySelector('.note-accept');
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = accept.className;
+    button.textContent = accept.textContent;
+    button.addEventListener('click', () => dialog.close());
+    accept.replaceWith(button);
+    dialog.append(article);
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog) dialog.close();
+    });
+    dialog.addEventListener('close', rememberDismissal);
+    document.body.append(dialog);
+    return dialog;
+  }
+
+  async function showNote() {
+    pending ??= createDialog().catch(error => {
+      pending = null;
+      throw error;
+    });
+    const dialog = await pending;
+    if (!dialog.open) {
+      dialog.showModal();
+      dialog.scrollTop = 0;
+      dialog.querySelector('#note-title').focus({preventScroll: true});
+    }
+  }
+
+  link.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+    event.preventDefault();
+    showNote().catch(() => location.assign(link.href));
   });
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') close();
-  }, { once: true });
+
+  if (!wasDismissed()) showNote().catch(() => { /* The permanent link remains available. */ });
 })();
