@@ -408,3 +408,58 @@ iframe.folio-frame {
   .lead-folio { margin-bottom: 4px; }
   .poster-link { top: 12px; right: 12px; }
 }
+
+/* Disclaimer popup */
+.disclaimer-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(8, 17, 15, 0.82);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  backdrop-filter: blur(4px);
+}
+.disclaimer-modal {
+  max-width: 28rem;
+  background: #0f1c19;
+  border: 1px solid rgba(182, 156, 103, 0.45);
+  padding: 1.75rem 1.5rem 1.5rem;
+  color: var(--cream);
+  box-shadow: 0 16px 48px rgba(0,0,0,0.5);
+}
+.disclaimer-modal h2 {
+  font-size: 1.1rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  margin: 0 0 1rem;
+  color: var(--gold-soft);
+  text-transform: uppercase;
+  font-family: var(--sans);
+}
+.disclaimer-modal p {
+  font-size: 0.95rem;
+  line-height: 1.45;
+  margin: 0 0 0.85rem;
+  color: var(--ink);
+}
+.disclaimer-close {
+  display: block;
+  margin: 1.25rem auto 0;
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  font-family: var(--sans);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.55rem 1.25rem;
+  cursor: pointer;
+}
+.disclaimer-close:hover,
+.disclaimer-close:focus-visible {
+  background: var(--gold);
+  color: var(--bg);
+  outline: none;
+}
