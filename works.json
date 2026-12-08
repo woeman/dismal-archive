@@ -28,5 +28,157 @@
     "folio": "folios/two-monuments.html",
     "thumbnail": "assets/two-monuments.webp",
     "year": "2026"
+  },
+  {
+    "id": "prudence-the-unmeasured",
+    "title": "The Unmeasured",
+    "subtitle": "A Reasonable Distance · Revised anthology edition",
+    "folio": "folios/prudence-the-unmeasured.html",
+    "thumbnail": "assets/prudence-portraits/prudence-the-unmeasured.webp",
+    "year": "2026"
+  },
+  {
+    "id": "prudence-the-doors-of-the-slit",
+    "title": "The Doors of the Slit",
+    "subtitle": "A Reasonable Distance · The Art of Looking",
+    "folio": "folios/prudence-the-doors-of-the-slit.html",
+    "thumbnail": "assets/prudence-portraits/prudence-the-doors-of-the-slit.webp",
+    "year": "2026"
+  },
+  {
+    "id": "prudence-the-evening-rite",
+    "title": "The Evening Rite",
+    "subtitle": "A Reasonable Distance · The Art of Looking",
+    "folio": "folios/prudence-the-evening-rite.html",
+    "thumbnail": "assets/prudence-portraits/prudence-the-evening-rite.webp",
+    "year": "2026"
+  },
+  {
+    "id": "prudence-the-already-flat",
+    "title": "The Already Flat",
+    "subtitle": "A Reasonable Distance · The Art of Looking",
+    "folio": "folios/prudence-the-already-flat.html",
+    "thumbnail": "assets/prudence-portraits/prudence-the-already-flat.webp",
+    "year": "2026"
+  },
+  {
+    "id": "prudence-manageable",
+    "title": "Manageable",
+    "subtitle": "A Reasonable Distance · The Art of Looking",
+    "folio": "folios/prudence-manageable.html",
+    "thumbnail": "assets/prudence-portraits/prudence-manageable.webp",
+    "year": "2026"
+  },
+  {
+    "id": "prudence-on-the-correct-filing-of-linear-posture",
+    "title": "On the Correct Filing of Linear Posture",
+    "subtitle": "Manageable · Field account 1",
+    "folio": "folios/prudence-on-the-correct-filing-of-linear-posture.html",
+    "thumbnail": "assets/prudence-portraits/prudence-on-the-correct-filing-of-linear-posture.webp",
+    "year": "2026"
+  },
+  {
+    "id": "prudence-display-of-height",
+    "title": "Display of Height",
+    "subtitle": "Manageable · Field account 2",
+    "folio": "folios/prudence-display-of-height.html",
+    "thumbnail": "assets/prudence-portraits/prudence-display-of-height.webp",
+    "year": "2026"
+  },
+  {
+    "id": "prudence-low-noise-at-smaller-giant",
+    "title": "Low Noise at Smaller Giant",
+    "subtitle": "Manageable · Field account 3",
+    "folio": "folios/prudence-low-noise-at-smaller-giant.html",
+    "thumbnail": "assets/prudence-portraits/prudence-low-noise-at-smaller-giant.webp",
+    "year": "2026"
+  },
+  {
+    "id": "prudence-interval-log-subject-remains-dormant",
+    "title": "Interval Log: Subject Remains Dormant",
+    "subtitle": "Manageable · Field account 4",
+    "folio": "folios/prudence-interval-log-subject-remains-dormant.html",
+    "thumbnail": "assets/prudence-portraits/prudence-interval-log-subject-remains-dormant.webp",
+    "year": "2026"
+  },
+  {
+    "id": "prudence-the-assembly-of-breath",
+    "title": "The Assembly of Breath",
+    "subtitle": "Manageable · Field account 5",
+    "folio": "folios/prudence-the-assembly-of-breath.html",
+    "thumbnail": "assets/prudence-portraits/prudence-the-assembly-of-breath.webp",
+    "year": "2026"
+  },
+  {
+    "id": "prudence-one-worn-component",
+    "title": "One Worn Component",
+    "subtitle": "Manageable · Field account 6",
+    "folio": "folios/prudence-one-worn-component.html",
+    "thumbnail": "assets/prudence-portraits/prudence-one-worn-component.webp",
+    "year": "2026"
+  },
+  {
+    "id": "prudence-the-red-spiral",
+    "title": "The Red Spiral",
+    "subtitle": "A Reasonable Distance · The Uses of Authority",
+    "folio": "folios/prudence-the-red-spiral.html",
+    "thumbnail": "assets/prudence-portraits/prudence-the-red-spiral.webp",
+    "year": "2026"
+  },
+  {
+    "id": "prudence-the-morning-company",
+    "title": "The Morning Company",
+    "subtitle": "A Reasonable Distance · The Uses of Authority",
+    "folio": "folios/prudence-the-morning-company.html",
+    "thumbnail": "assets/prudence-portraits/prudence-the-morning-company.webp",
+    "year": "2026"
+  },
+  {
+    "id": "prudence-clause-twenty-two",
+    "title": "Clause Twenty-Two",
+    "subtitle": "A Reasonable Distance · The Uses of Authority",
+    "folio": "folios/prudence-clause-twenty-two.html",
+    "thumbnail": "assets/prudence-portraits/prudence-clause-twenty-two.webp",
+    "year": "2026"
+  },
+  {
+    "id": "prudence-one-glowed-over-the-composure-ward",
+    "title": "One Glowed Over the Composure Ward",
+    "subtitle": "A Reasonable Distance · The Uses of Authority",
+    "folio": "folios/prudence-one-glowed-over-the-composure-ward.html",
+    "thumbnail": "assets/prudence-portraits/prudence-one-glowed-over-the-composure-ward.webp",
+    "year": "2026"
+  },
+  {
+    "id": "prudence-the-second-amen",
+    "title": "The Second Amen",
+    "subtitle": "A Reasonable Distance · The Uses of Authority",
+    "folio": "folios/prudence-the-second-amen.html",
+    "thumbnail": "assets/prudence-portraits/prudence-the-second-amen.webp",
+    "year": "2026"
+  },
+  {
+    "id": "prudence-the-puddle-and-the-stroke",
+    "title": "The Puddle and the Stroke",
+    "subtitle": "A Reasonable Distance · Crossings",
+    "folio": "folios/prudence-the-puddle-and-the-stroke.html",
+    "thumbnail": "assets/prudence-portraits/prudence-the-puddle-and-the-stroke.webp",
+    "year": "2026"
+  },
+  {
+    "id": "prudence-the-distance-that-closed",
+    "title": "The Distance That Closed",
+    "subtitle": "A Reasonable Distance · Crossings",
+    "folio": "folios/prudence-the-distance-that-closed.html",
+    "thumbnail": "assets/prudence-portraits/prudence-the-distance-that-closed.webp",
+    "year": "2026"
+  },
+  {
+    "id": "prudence-the-last-bus-to-little-rain",
+    "title": "The Last Bus to Little Rain",
+    "subtitle": "A Reasonable Distance · Crossings",
+    "folio": "folios/prudence-the-last-bus-to-little-rain.html",
+    "thumbnail": "assets/prudence-portraits/prudence-the-last-bus-to-little-rain.webp",
+    "year": "2026"
   }
 ]
