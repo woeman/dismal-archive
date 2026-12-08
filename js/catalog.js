@@ -33,18 +33,23 @@
   }
 
   function featuredWork(w) {
-    return `<li>
-      <a class="work featured-work" href="reader.html?id=${encodeURIComponent(w.id)}">
-        <img class="featured-portrait" src="${escapeHtml(w.feature.image)}" alt="${escapeHtml(w.feature.alt)}" width="1000" height="760">
+    return `<li class="lead-folio">
+      <a class="work featured-work" aria-label="Read the folio, ${escapeHtml(w.title)}" href="reader.html?id=${encodeURIComponent(w.id)}">
+        <img class="featured-portrait" src="${escapeHtml(w.feature.image)}" alt="${escapeHtml(w.feature.alt)}" width="1536" height="1024" fetchpriority="high">
         <div class="featured-copy">
-          <div class="featured-label">Featured folio</div>
-          <h2>${escapeHtml(w.title)}</h2>
-          <div class="featured-authors">${escapeHtml(w.feature.byline)}</div>
-          <p>${escapeHtml(w.feature.description)}</p>
-          <span class="featured-edition">${escapeHtml(w.subtitle)}</span>
-          <span class="open">Read folio</span>
+          <div class="featured-billing">
+            <div class="featured-label">Featured folio</div>
+            <h2>${escapeHtml(w.title)}</h2>
+            <div class="featured-authors">${escapeHtml(w.feature.byline)}</div>
+            <p>${escapeHtml(w.feature.description)}</p>
+          </div>
+          <div class="featured-action">
+            <span class="featured-edition">${escapeHtml(w.subtitle)}</span>
+            <span class="open">Read the folio</span>
+          </div>
         </div>
       </a>
+      <a class="poster-link" href="${escapeHtml(w.feature.image)}" aria-label="View the full poster for ${escapeHtml(w.title)}">View poster</a>
     </li>`;
   }
 
