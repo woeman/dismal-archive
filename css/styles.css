@@ -46,17 +46,21 @@ header {
 }
 
 .logo-mark {
-  width: 48px;
-  height: 64px;
-  margin: 0 auto 1.25rem;
-  border: 1px solid var(--gold);
-  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: radial-gradient(ellipse at 40% 30%, rgba(182,156,103,0.25), transparent 70%);
+  width: clamp(78px, 9vw, 100px);
+  aspect-ratio: 7 / 8;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 1.15rem;
+  border: 1px solid #a58a58;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 48% 64%, #f0e2c4 0%, #d6c297 53%, #aa9369 78%, #74603f 100%);
+  box-shadow: inset 0 0 0 3px #6f6046, inset 0 0 0 4px #e4d2ab, 0 3px 12px #06130fc4;
 }
-.logo-mark svg { width: 22px; height: 28px; fill: var(--gold-soft); }
+.logo-mark img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
 
 .imprint {
   font-family: var(--sans);
@@ -255,11 +259,14 @@ footer {
 }
 
 /* Reader */
+.archive-reader {
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+}
 .reader-chrome {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
   z-index: 10;
   display: flex;
   justify-content: space-between;
@@ -290,16 +297,12 @@ footer {
 .reader-chrome button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 
 iframe.folio-frame {
-  position: fixed;
-  inset: 42px 0 0 0;
   width: 100%;
-  height: calc(100% - 42px);
+  height: 100%;
+  min-width: 0;
   border: 0;
   background: #142622;
-  opacity: 0;
-  transition: opacity 0.5s var(--ease);
 }
-iframe.folio-frame.loaded { opacity: 1; }
 
 @media (max-width: 640px) {
   header { padding-top: 3rem; }
