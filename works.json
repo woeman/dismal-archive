@@ -10,7 +10,8 @@
       "image": "assets/the-unmeasured-poster.webp",
       "alt": "Vellocraeth and Nythschae beneath an eclipse. A Giant rises from a chair above their shell observatory. Below, a lone Quen measures a human fingernail with brass calipers.",
       "byline": "H. P. Vellocraeth and Fridrikh Nythschae",
-      "description": "A human stands up. From a safe distance, the Quen reconsider what it means to measure a Giant."
+      "description": "A human stands up. From a safe distance, the Quen reconsider what it means to measure a Giant.",
+      "shortTitle": "The Unmeasured"
     },
     "description": "A human stands up. From a safe distance, the Quen reconsider what it means to measure a Giant.",
     "shelf": "looking",
@@ -26,8 +27,9 @@
     "description": "A human clips a fingernail over the basin. Senior Preceptor Mirr considers the implications for the survival syllabus.",
     "shelf": "companions",
     "feature": {
-      "image": "assets/feature-crescent.webp",
-      "alt": "A human hand holds a nail clipper over the ornate basin."
+      "image": "assets/feature-crescent.webp?v=poster-1",
+      "alt": "A freshly clipped crescent hangs above the porcelain basin. Below it, Mirr clutches his brass dial as Kthol watches from a glass walking vessel.",
+      "shortTitle": "Crescent Guillotine"
     }
   },
   {
@@ -40,8 +42,9 @@
     "description": "A clerk writes a condolence card too well to pass for human. After dark, a Quen observer watches a thumb climb a glowing screen.",
     "shelf": "companions",
     "feature": {
-      "image": "assets/feature-monuments.webp",
-      "alt": "Tiny Quen recorders watch Pelling’s bandaged finger through the levers of a typewriter."
+      "image": "assets/feature-monuments.webp?v=poster-1",
+      "alt": "A bandaged finger descends on the typewriter above a gallery of Quen. Across the ceiling grille, another observer watches a phone glow in a dark bedroom.",
+      "shortTitle": "Two Monuments"
     }
   },
   {
@@ -235,8 +238,9 @@
     "description": "Seven neighbours lash a bath to the roof of a bus. Somewhere across the salt, they’ll need a place to hang their cups.",
     "shelf": "crossings",
     "feature": {
-      "image": "assets/feature-little-rain.webp",
-      "alt": "Neighbours lash a bath to the roof of a red bus at the edge of the salt pan."
+      "image": "assets/feature-little-rain.webp?v=poster-1",
+      "alt": "A red bus carries a bathtub across the violet salt flats. Beside the road, two Quen travellers share a drink from enamel cups.",
+      "shortTitle": "Little Rain"
     }
   }
 ]

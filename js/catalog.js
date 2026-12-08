@@ -20,13 +20,16 @@
     return esc(work.description || work.feature?.description);
   }
 
-  function lead(work) {
+  function poster(work, index, total) {
     const feature = work.feature;
-    return `<article class="lead-folio">
-      <a class="work featured-work" href="${reader(work)}" aria-labelledby="lead-title">
-        <img class="featured-portrait" src="${esc(feature.image)}" alt="${esc(feature.alt)}" width="1536" height="1024" fetchpriority="high">
+    const titleId = 'feature-title-' + index;
+    return `<article class="lead-folio" role="group" aria-roledescription="slide"
+        aria-label="${index + 1} of ${total}" ${index ? 'inert aria-hidden="true"' : ''}>
+      <a class="work featured-work" href="${reader(work)}" aria-labelledby="${titleId}">
+        <img class="featured-portrait" src="${esc(feature.image)}" alt="${esc(feature.alt)}"
+             width="1536" height="1024" fetchpriority="${index ? 'low' : 'high'}">
         <div class="featured-copy">
-          <div><h3 id="lead-title">${esc(work.title)}</h3>
+          <div><h3 id="${titleId}">${esc(work.title)}</h3>
             ${feature.byline ? `<div class="featured-authors">${esc(feature.byline)}</div>` : ''}
             <p>${hook(work)}</p>
           </div>
@@ -37,22 +40,89 @@
     </article>`;
   }
 
-  function featurePlate(work) {
-    const titleId = 'feature-' + esc(work.id);
-    return `<article><a class="feature-plate" href="${reader(work)}" aria-labelledby="${titleId}">
-      <img src="${esc(work.feature.image)}" alt="${esc(work.feature.alt)}" width="800" height="500" decoding="async">
-      <div class="plate-caption"><h3 id="${titleId}">${esc(work.title)}</h3><p>${hook(work)}</p></div>
-    </a></article>`;
-  }
-
   function featureSpread(works) {
     if (!works.length) return '';
-    const [first, ...rest] = works;
-    return `<section class="feature-spread" aria-labelledby="feature-heading">
+    return `<section class="feature-spread" aria-roledescription="carousel" aria-labelledby="feature-heading">
       <div class="contents-rule"><h2 id="feature-heading">Featured folios</h2><a href="#shelves">Browse by shelf <span aria-hidden="true">↓</span></a></div>
-      ${lead(first)}
-      ${rest.length ? `<div class="feature-gallery">${rest.map(featurePlate).join('')}</div>` : ''}
+      ${works.length > 1 ? `<div class="poster-controls">
+        <button type="button" data-rotation>Pause rotation</button>
+        <div class="poster-paging">
+          <button type="button" data-previous aria-label="Previous poster">←</button>
+          <span class="poster-count">1 / ${works.length}</span>
+          <button type="button" data-next aria-label="Next poster">→</button>
+        </div>
+      </div>` : ''}
+      <div class="poster-window"><div class="poster-track">${works.map((work, i) => poster(work, i, works.length)).join('')}</div></div>
+      ${works.length > 1 ? `<div class="poster-index" role="group" aria-label="Choose a featured folio">
+        ${works.map((work, i) => `<button type="button" data-poster="${i}" aria-label="Show ${esc(work.title)}" ${i ? '' : 'aria-current="true"'}>${esc(work.feature.shortTitle || work.title)}</button>`).join('')}
+      </div><span class="poster-status" role="status"></span>` : ''}
     </section>`;
+  }
+
+  function startRotation() {
+    const carousel = catalog.querySelector('.feature-spread');
+    const toggle = carousel?.querySelector('[data-rotation]');
+    if (!toggle) return;
+    const track = carousel.querySelector('.poster-track');
+    const slides = Array.from(track.children);
+    const titles = Array.from(carousel.querySelectorAll('[data-poster]'));
+    const count = carousel.querySelector('.poster-count');
+    const status = carousel.querySelector('.poster-status');
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const preferenceKey = 'prudence-poster-rotation';
+    let preference;
+    try { preference = localStorage.getItem(preferenceKey); } catch {}
+    let playing = preference ? preference === 'playing' : !motion.matches;
+    let index = 0;
+    let timer;
+
+    function schedule() {
+      clearTimeout(timer);
+      if (playing && !document.hidden && !track.contains(document.activeElement)) {
+        timer = setTimeout(() => show(index + 1, false), 20_000);
+      }
+    }
+
+    function show(next, announce = true) {
+      index = (next + slides.length) % slides.length;
+      track.style.transform = `translateX(-${index * 100}%)`;
+      slides.forEach((slide, i) => {
+        slide.inert = i !== index;
+        if (i === index) {
+          slide.removeAttribute('aria-hidden');
+          titles[i].setAttribute('aria-current', 'true');
+        } else {
+          slide.setAttribute('aria-hidden', 'true');
+          titles[i].removeAttribute('aria-current');
+        }
+      });
+      count.textContent = `${index + 1} / ${slides.length}`;
+      if (announce) status.textContent = slides[index].querySelector('h3').textContent;
+      schedule();
+    }
+
+    function updateToggle() {
+      toggle.toggleAttribute('data-paused', !playing);
+      toggle.textContent = playing ? 'Pause rotation' : 'Play rotation';
+      schedule();
+    }
+
+    carousel.querySelector('[data-previous]').addEventListener('click', () => show(index - 1));
+    carousel.querySelector('[data-next]').addEventListener('click', () => show(index + 1));
+    titles.forEach((button, i) => button.addEventListener('click', () => show(i)));
+    toggle.addEventListener('click', () => {
+      playing = !playing;
+      preference = playing ? 'playing' : 'paused';
+      try { localStorage.setItem(preferenceKey, preference); } catch {}
+      updateToggle();
+    });
+    track.addEventListener('focusin', schedule);
+    track.addEventListener('focusout', () => queueMicrotask(schedule));
+    document.addEventListener('visibilitychange', schedule);
+    motion.addEventListener('change', () => {
+      if (!preference) { playing = !motion.matches; updateToggle(); }
+    });
+    updateToggle();
   }
 
   function storyRow(work, works) {
@@ -107,6 +177,7 @@
             <h2 id="anthology-title">A Reasonable Distance</h2></div>${chapters}</section>` : ''}
           ${companionShelf}${otherShelf}
         </div>`;
+      startRotation();
     } catch (error) {
       catalog.textContent = 'Could not load the catalog. Please refresh to try again.';
       console.error(error);
