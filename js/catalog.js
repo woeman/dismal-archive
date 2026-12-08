@@ -14,7 +14,8 @@
 
       list.innerHTML = works.map(w => `
         <li>
-          <a class="work" href="reader.html?id=${encodeURIComponent(w.id)}" role="listitem">
+          <a class="work${w.thumbnail ? ' has-thumbnail' : ''}" href="reader.html?id=${encodeURIComponent(w.id)}" role="listitem">
+            ${w.thumbnail ? `<img class="work-thumbnail" src="${escapeHtml(w.thumbnail)}" width="64" height="76" alt="">` : ''}
             <div class="work-meta">
               <h2>${escapeHtml(w.title)}</h2>
               <div class="sub">${escapeHtml(w.subtitle || '')}${w.year ? ' · ' + escapeHtml(w.year) : ''}</div>

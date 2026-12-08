@@ -21,6 +21,12 @@
       }
       titleEl.textContent = work.title;
       document.title = `${work.title} · Dismal`;
+      if (work.thumbnail) {
+        const icon = document.createElement('link');
+        icon.rel = 'icon';
+        icon.href = work.thumbnail;
+        document.head.append(icon);
+      }
       iframe.src = work.folio;
       iframe.addEventListener('load', () => iframe.classList.add('loaded'), { once: true });
     } catch (e) {

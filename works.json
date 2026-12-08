@@ -5,5 +5,13 @@
     "subtitle": "PRUDENCE · Illustrated Reader",
     "folio": "folios/the-crescent-guillotine.html",
     "year": "2026"
+  },
+  {
+    "id": "two-monuments",
+    "title": "Two Monuments of Late-Mammalian Despair",
+    "subtitle": "PRUDENCE · Illustrated Reader",
+    "folio": "folios/two-monuments.html",
+    "thumbnail": "assets/two-monuments.webp",
+    "year": "2026"
   }
 ]

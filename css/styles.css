@@ -307,3 +307,7 @@ iframe.folio-frame.loaded { opacity: 1; }
   .open { justify-self: start; }
   .shelf-label::before, .shelf-label::after { width: 12%; }
 }
+
+.work.has-thumbnail { grid-template-columns: auto minmax(0,1fr) auto; }
+.work-thumbnail { display:block; width:64px; height:76px; border:1px solid #85764d; object-fit:cover; }
+@media(max-width:640px){ .work.has-thumbnail{grid-template-columns:48px minmax(0,1fr);column-gap:12px} .work-thumbnail{width:48px;height:58px;grid-row:span 2} .has-thumbnail .open{grid-column:2} }
