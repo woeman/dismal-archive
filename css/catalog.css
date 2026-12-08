@@ -156,3 +156,20 @@
 }
 
 @media (prefers-reduced-motion: reduce) { .poster-track { transition: none; } }
+
+.archive-install button, .archive-install summary {
+  margin: .25rem auto 0;
+  padding: .65rem .8rem;
+  width: fit-content;
+  background: transparent;
+  border: 0;
+  color: #e7d2a1;
+  font: 500 .85rem/1.35 var(--sans);
+  letter-spacing: .02em;
+  text-transform: none;
+  text-decoration: underline;
+  text-underline-offset: .22em;
+  cursor: pointer;
+}
+.archive-install p { margin: .2rem auto 1rem; max-width: 30rem; font: 1rem/1.5 var(--serif); letter-spacing: normal; text-transform: none; }
+.archive-install :is(button,summary):focus-visible { outline: 2px solid #ecd091; }

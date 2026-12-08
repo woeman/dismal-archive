@@ -4,9 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0a1412">
+  <meta name="apple-mobile-web-app-title" content="Prudence">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icons/prudence-192.png">
+  <script defer src="./js/install.js"></script>
   <title>Prudence · Literary Archive</title>
   <link rel="stylesheet" href="css/styles.css?v=proprietor-2">
-  <link rel="stylesheet" href="css/catalog.css?v=prudence-posters-1">
+  <link rel="stylesheet" href="css/catalog.css?v=mobile-install-1">
 </head>
 <body class="archive-catalog">
   <a href="#catalog" class="skip">Skip to catalog</a>
@@ -25,6 +30,13 @@
 
   <footer>
     <a class="note-link" href="proprietors-note.html">AI disclaimer</a>
+    <div class="archive-install">
+      <button type="button" id="install-app" hidden>Install Prudence</button>
+      <details id="install-help" hidden>
+        <summary>Install Prudence</summary>
+        <p></p>
+      </details>
+    </div>
     <p>Private press · GitHub Pages</p>
   </footer>
 
