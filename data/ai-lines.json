@@ -1,0 +1,11 @@
+{
+ "about": "Short rotating AI disclosures. js/ai-line.js shows one line per visit. Every line must say 'AI' outright (tools/check-ai-lines.mjs checks this) and keep to one sentence or two.",
+ "sets": {
+  "archive": [
+   "Every story on this shelf was extruded by AI. The proprietor dusted the shelf.",
+   "Written and bound by AI. Lower your expectations accordingly.",
+   "AI wrote it, AI drew it, and the proprietor took full credit.",
+   "The machines did the writing. AI, specifically. The proprietor did the sighing."
+  ]
+ }
+}

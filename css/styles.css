@@ -521,3 +521,38 @@ html:has(.proprietor-dialog[open]) { overflow: hidden; }
   .proprietor-dialog, .proprietor-dialog::backdrop, .note-link, .note-page .note-accept { display: none; }
   html:has(.proprietor-dialog[open]) { overflow: visible; }
 }
+
+/* The slim AI notice that opens each visit: one rotating line (js/ai-line.js) and a link to the full note. */
+.note-banner {
+  position: fixed;
+  z-index: 40;
+  left: 50%;
+  bottom: calc(14px + env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  width: min(calc(100% - 20px), 40rem);
+  box-sizing: border-box;
+  padding: .55rem .55rem .55rem .9rem;
+  transform: translateX(-50%);
+  color: #2d251c;
+  background: #f1e6cc;
+  border: 3px double #8b754e;
+  box-shadow: 0 8px 30px #0008;
+  font: .9rem/1.4 var(--serif);
+}
+.note-banner p { flex: 1; margin: 0; }
+.note-banner a { color: #743e35; text-underline-offset: .2em; white-space: nowrap; }
+.note-banner button {
+  min-width: 44px;
+  min-height: 40px;
+  border: 1px solid #303d30;
+  background: #233b30;
+  color: #fff3d7;
+  font: 600 .74rem/1 var(--sans);
+  letter-spacing: .06em;
+  cursor: pointer;
+}
+.note-banner button:is(:hover, :focus-visible) { background: #354e3d; }
+.note-banner :is(a, button):focus-visible { outline: 2px solid #a86e25; outline-offset: 2px; }
+@media print { .note-banner { display: none; } }
