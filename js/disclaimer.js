@@ -1,3 +1,5 @@
+// The AI disclaimer: a short rotating notice once per visit (sessionStorage, with a cookie fallback),
+// and the full proprietor's note always reachable from the "AI disclaimer" link.
 (() => {
   const key = 'dismal-disclaimer-seen';
   const cookie = key + '=1';
@@ -77,5 +79,36 @@
     showNote().catch(() => location.assign(link.href));
   });
 
-  if (!wasDismissed()) showNote().catch(() => { /* The permanent link remains available. */ });
+  // Each visit opens with a slim notice carrying one short line from data/ai-lines.json, picked by
+  // js/ai-line.js and different from last visit's. The full note stays one tap away, here and in
+  // the "AI disclaimer" link. The plain line below shows if the lines can't be loaded.
+  function showBanner() {
+    const banner = document.createElement('aside');
+    banner.className = 'note-banner';
+    banner.setAttribute('aria-label', 'AI disclaimer');
+    const line = document.createElement('p');
+    const text = document.createElement('span');
+    text.dataset.aiLine = 'archive';
+    text.textContent = 'Every story on this shelf was made with AI.';
+    const more = document.createElement('a');
+    more.href = link.getAttribute('href');
+    more.textContent = 'Read the AI disclaimer';
+    line.append(text, ' ', more);
+    const ok = document.createElement('button');
+    ok.type = 'button';
+    ok.textContent = 'OK';
+    ok.setAttribute('aria-label', 'Dismiss the AI disclaimer notice');
+    banner.append(line, ok);
+    more.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+      event.preventDefault();
+      banner.remove();
+      showNote().catch(() => location.assign(link.href));
+    });
+    ok.addEventListener('click', () => { rememberDismissal(); banner.remove(); });
+    document.body.append(banner);
+    window.aiLine?.apply(banner);
+  }
+
+  if (!wasDismissed()) showBanner();
 })();
