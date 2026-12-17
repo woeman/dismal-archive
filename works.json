@@ -242,5 +242,15 @@
       "alt": "A red bus carries a bathtub across the violet salt flats. Beside the road, two Quen travellers share a drink from enamel cups.",
       "shortTitle": "Little Rain"
     }
+  },
+  {
+    "id": "bestiary-humbaba",
+    "title": "In the Service of a Great House",
+    "subtitle": "Agora Bestiary · Humbaba · Prototype folio",
+    "folio": "folios/bestiary-humbaba.html",
+    "thumbnail": "assets/bestiary-portraits/bestiary-humbaba.svg",
+    "year": "2026",
+    "description": "A toll-keeper on the Euphrates assesses a raft of cedar bound for Nippur, and one passenger nobody declared.",
+    "shelf": "bestiary"
   }
 ]
